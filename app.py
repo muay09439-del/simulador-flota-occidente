@@ -15,6 +15,7 @@ from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.metrics import accuracy_score, f1_score, mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
+import plotly.express as px
 # 1. LA ETIQUETA CACHE
 @st.cache_data
 def procesar_todo():
@@ -668,9 +669,25 @@ if len(df_filtrado) > 0:
     columnas_mostrar = ["MODELO", "costo_total", "costo_predichos", "veredicto"]
     st.dataframe(df_filtrado[columnas_mostrar], use_container_width=True)
 
-    # Mostrar el gráfico (agrupando por modelo para que no se dupliquen las barras)
-    st.subheader("Comparativa de Costos Promedio")
-    grafico_data = df_filtrado.groupby("MODELO")["costo_predichos"].mean()
-    st.bar_chart(grafico_data)
+    # 1. Importa Plotly al inicio de tu app.py (junto a tus otros imports)
+
+
+# 2. Reemplaza tus 3 líneas del gráfico por esto:
+st.subheader("Comparativa de Costos Promedio")
+grafico_data = df_filtrado.groupby("MODELO")["costo_predichos"].mean().reset_index()
+
+# 3. Crear el gráfico con Plotly
+fig = px.bar(grafico_data, 
+             x="MODELO", 
+             y="costo_predichos",
+             text_auto='.2s', # Muestra el número arriba de la barra
+             color="MODELO",  # Pone un color distinto a cada modelo
+             title="Costo Promedio por Modelo")
+
+# 4. AQUÍ ESTÁ LA MAGIA: Girar los textos 45 grados
+fig.update_xaxes(tickangle=45)
+
+# 5. Mostrarlo en Streamlit
+st.plotly_chart(fig, use_container_width=True)
 else:
     st.warning("No hay datos para esta combinación de Estado y Modelo.")
