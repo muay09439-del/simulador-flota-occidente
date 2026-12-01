@@ -655,10 +655,10 @@ st.write("Selecciona una ruta y un modelo para ver su costo estimado y su veredi
 
 # Menús para el usuario
 estado = st.selectbox("Elige el Estado:", df_occ["Estado"].dropna().unique())
-modelo_elegido = st.selectbox("Elige el Modelo:", df_occ["MODELO"].dropna().unique())
+modelo_elegido = st.multiselect("Elige los Modelos:", df_occ["MODELO"].dropna().unique())
 
 # Filtramos el DataFrame original (que YA tiene la columna 'costo_predichos' calculada)
-df_filtrado = df_occ[(df_occ["Estado"] == estado) & (df_occ["MODELO"] == modelo_elegido)].copy()
+df_filtrado = df_occ[(df_occ["Estado"] == estado) & (df_occ["MODELO"].isin(modelo_elegido))].copy()
 
 if len(df_filtrado) > 0:
     # Mostrar la tabla en la web
