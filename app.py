@@ -672,22 +672,22 @@ if len(df_filtrado) > 0:
     # 1. Importa Plotly al inicio de tu app.py (junto a tus otros imports)
 
 
-# 2. Reemplaza tus 3 líneas del gráfico por esto:
-st.subheader("Comparativa de Costos Promedio")
-grafico_data = df_filtrado.groupby("MODELO")["costo_predichos"].mean().reset_index()
+   # 2. Reemplaza tus 3 líneas del gráfico por esto:
+   st.subheader("Comparativa de Costos Promedio")
+   grafico_data = df_filtrado.groupby("MODELO")["costo_predichos"].mean().reset_index()
 
-# 3. Crear el gráfico con Plotly
-fig = px.bar(grafico_data, 
+   # 3. Crear el gráfico con Plotly
+   fig = px.bar(grafico_data, 
              x="MODELO", 
              y="costo_predichos",
              text_auto='.2s', # Muestra el número arriba de la barra
              color="MODELO",  # Pone un color distinto a cada modelo
              title="Costo Promedio por Modelo")
 
-# 4. AQUÍ ESTÁ LA MAGIA: Girar los textos 45 grados
-fig.update_xaxes(tickangle=45)
+   # 4. AQUÍ ESTÁ LA MAGIA: Girar los textos 45 grados
+   fig.update_xaxes(tickangle=45)
 
-# 5. Mostrarlo en Streamlit
-st.plotly_chart(fig, use_container_width=True)
+   # 5. Mostrarlo en Streamlit
+   st.plotly_chart(fig, use_container_width=True)
 else:
     st.warning("No hay datos para esta combinación de Estado y Modelo.")
