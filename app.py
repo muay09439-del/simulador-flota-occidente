@@ -20,7 +20,7 @@ from sklearn.model_selection import train_test_split
 def procesar_todo():
     
     # CARGA DE ARCHIVOS (Asegúrate de que estén en GitHub con estos nombres exactos)
-    df_occ = pd.read_excel("datos_occidente.csv")
+    df_occ = pd.read_csv("datos_occidente.csv")
     
     # ... (Aquí pegas TODA tu limpieza de df_occ, mapas de HP, Torque, etc.) ...
     # ... (Aquí pegas la carga de df_costo, df_costo_personal y df_arrendamiento) ...
